@@ -1,98 +1,241 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React, {useState} from 'react';
+import {
+  StyleSheet,
+  View,
+  Text,
+  Image,
+  TouchableOpacity,
+  Alert,
+  ScrollView,
+} from 'react-native';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+const Index = () => {
+  const [activeTab, setActiveTab] = useState('tab1');
 
-export default function HomeScreen() {
+  const handleTabPress = (tabName: string) => {
+    setActiveTab(tabName);
+    Alert.alert('Tab Pressed', `You pressed ${tabName}`);
+  };
+
+  const handleBottomButtonPress = () => {
+    Alert.alert('Action', 'Bottom button pressed!');
+  };
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
+    <ScrollView style={styles.container}>
+      {/* Profile Section */}
+      <View style={styles.profileSection}>
         <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
+          source={require('../../assets/images/icon.png')}
+          style={styles.profileImage}
         />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+        <Text style={styles.profileName}>Rasya</Text>
+        <Text style={styles.profileSubtitle}>Mobile Developer</Text>
+      </View>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      {/* Tab Section - Two Buttons */}
+      <View style={styles.tabSection}>
+        <TouchableOpacity
+          style={[
+            styles.tabButton,
+            activeTab === 'tab1' && styles.activeTabButton,
+          ]}
+          onPress={() => handleTabPress('Tab 1')}>
+          <Text
+            style={[
+              styles.tabButtonText,
+              activeTab === 'tab1' && styles.activeTabButtonText,
+            ]}>
+            Gallery
+          </Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={[
+            styles.tabButton,
+            activeTab === 'tab2' && styles.activeTabButton,
+          ]}
+          onPress={() => handleTabPress('Tab 2')}>
+          <Text
+            style={[
+              styles.tabButtonText,
+              activeTab === 'tab2' && styles.activeTabButtonText,
+            ]}>
+            Favorites
+          </Text>
+        </TouchableOpacity>
+      </View>
+
+      {/* Content Section - 6 Images in 2 rows x 3 columns */}
+      <View style={styles.contentSection}>
+        <Text style={styles.sectionTitle}>Photo Collection</Text>
+        
+        {/* Row 1 */}
+        <View style={styles.imageRow}>
+          <View style={styles.imageContainer}>
+            <Image
+              source={require('../../assets/images/react-logo.png')}
+              style={styles.contentImage}
+            />
+          </View>
+          <View style={styles.imageContainer}>
+            <Image
+              source={require('../../assets/images/icon.png')}
+              style={styles.contentImage}
+            />
+          </View>
+          <View style={styles.imageContainer}>
+            <Image
+              source={require('../../assets/images/favicon.png')}
+              style={styles.contentImage}
+            />
+          </View>
+        </View>
+
+        {/* Row 2 */}
+        <View style={styles.imageRow}>
+          <View style={styles.imageContainer}>
+            <Image
+              source={require('../../assets/images/partial-react-logo.png')}
+              style={styles.contentImage}
+            />
+          </View>
+          <View style={styles.imageContainer}>
+            <Image
+              source={require('../../assets/images/splash-icon.png')}
+              style={styles.contentImage}
+            />
+          </View>
+          <View style={styles.imageContainer}>
+            <Image
+              source={require('../../assets/images/android-icon-foreground.png')}
+              style={styles.contentImage}
+            />
+          </View>
+        </View>
+      </View>
+
+      {/* Bottom Section - Full Width Button */}
+      <View style={styles.bottomSection}>
+        <TouchableOpacity
+          style={styles.bottomButton}
+          onPress={handleBottomButtonPress}>
+          <Text style={styles.bottomButtonText}>View All Photos</Text>
+        </TouchableOpacity>
+      </View>
+    </ScrollView>
   );
-}
+};
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
+  container: {
+    flex: 1,
+    backgroundColor: '#f5f5f5',
+  },
+  // Profile Section Styles
+  profileSection: {
     alignItems: 'center',
-    gap: 8,
+    paddingVertical: 30,
+    backgroundColor: '#ffffff',
+    borderBottomWidth: 1,
+    borderBottomColor: '#e0e0e0',
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  profileImage: {
+    width: 120,
+    height: 120,
+    borderRadius: 60,
+    marginBottom: 15,
+    borderWidth: 3,
+    borderColor: '#4a90e2',
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  profileName: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#333',
+    marginBottom: 5,
+  },
+  profileSubtitle: {
+    fontSize: 16,
+    color: '#666',
+  },
+  // Tab Section Styles
+  tabSection: {
+    flexDirection: 'row',
+    padding: 15,
+    gap: 10,
+    backgroundColor: '#ffffff',
+  },
+  tabButton: {
+    flex: 1,
+    paddingVertical: 15,
+    backgroundColor: '#e0e0e0',
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  activeTabButton: {
+    backgroundColor: '#4a90e2',
+  },
+  tabButtonText: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#666',
+  },
+  activeTabButtonText: {
+    color: '#ffffff',
+  },
+  // Content Section Styles
+  contentSection: {
+    padding: 15,
+    backgroundColor: '#ffffff',
+    marginTop: 10,
+  },
+  sectionTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#333',
+    marginBottom: 15,
+  },
+  imageRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 10,
+  },
+  imageContainer: {
+    width: '31%',
+    aspectRatio: 1,
+    backgroundColor: '#f0f0f0',
+    borderRadius: 8,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: '#e0e0e0',
+  },
+  contentImage: {
+    width: '100%',
+    height: '100%',
+    resizeMode: 'cover',
+  },
+  // Bottom Section Styles
+  bottomSection: {
+    padding: 15,
+    marginTop: 10,
+    marginBottom: 30,
+  },
+  bottomButton: {
+    backgroundColor: '#4a90e2',
+    paddingVertical: 18,
+    borderRadius: 10,
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: {width: 0, height: 2},
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 5,
+  },
+  bottomButtonText: {
+    color: '#ffffff',
+    fontSize: 18,
+    fontWeight: 'bold',
   },
 });
+
+export default Index;
